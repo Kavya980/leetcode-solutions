@@ -11,23 +11,17 @@
  */
 class Solution {
 public:
-    bool inorder(TreeNode* root,long long &prev){
-        if(root==NULL) return true;
+    bool check(TreeNode* root, long long low, long long high) {
+        if(root == NULL) return true;
 
-        if(!inorder(root->left, prev))
+        if(root->val <= low || root->val >= high)
             return false;
 
-        if(root->val<=prev)
-            return false;
-        
-        prev=root->val;
-
-        return inorder(root->right,prev);
+        return check(root->left, low, root->val) &&
+               check(root->right, root->val, high);
     }
 
     bool isValidBST(TreeNode* root) {
-        long long prev=LLONG_MIN;
-        
-        return inorder(root,prev);
+        return check(root, LLONG_MIN, LLONG_MAX);
     }
 };
