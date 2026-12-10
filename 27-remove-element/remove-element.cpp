@@ -1,14 +1,31 @@
+// class Solution {
+// public:
+//     int removeElement(vector<int>& nums, int val) {
+//         int i=0;
+//         int j=0;
+//         int n=nums.size();
+//         while(i<n && j<n){
+//             if(nums[j]!=val){
+//                 nums[i]=nums[j]
+//                 i++;
+//             }
+//             j++;
+//         }
+//         return k;
+//     }
+// };
 class Solution {
 public:
     int removeElement(vector<int>& nums, int val) {
-        int n=nums.size();
-        int k=0;
-        for(int i=0;i<n;i++){
-        if(nums[i]!=val){
-            nums[k]=nums[i];
-            k++;
+        int i = 0;
+
+        for(int j = 0; j < nums.size(); j++) {
+            if(nums[j] != val) {
+                nums[i] = nums[j];
+                i++;
+            }
         }
-        }
-        return k;
+
+        return i;
     }
 };
