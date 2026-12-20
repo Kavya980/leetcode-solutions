@@ -11,20 +11,24 @@
  */
 class Solution {
 public:
-    vector<int> ans;
+    void solve(TreeNode* root, vector<int>& ans) {
+        if(root == NULL) return;
 
-    void inorder(TreeNode* root) {
-        if(root == NULL)
-            return;
+        // Left
+        solve(root->left, ans);
 
-        inorder(root->left);
+        // Root
         ans.push_back(root->val);
-        inorder(root->right);
+
+        // Right
+        solve(root->right, ans);
     }
 
     vector<int> inorderTraversal(TreeNode* root) {
-        ans.clear();
-        inorder(root);
+        vector<int> ans;
+
+        solve(root, ans);
+
         return ans;
     }
 };
