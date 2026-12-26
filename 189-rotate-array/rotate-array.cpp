@@ -2,15 +2,11 @@ class Solution {
 public:
     void rotate(vector<int>& nums, int k) {
         int n=nums.size();
-         vector<int> ans(n);
-         k%=n;
+        //k=k%n;
+        vector<int> temp(n);
         for(int i=0;i<n;i++){
-            if(i<k){
-            ans[i]=nums[i+n-k];
-        }else{
-            ans[i]=nums[i-k];
+            temp[(i+k)%n]=nums[i];
         }
-        }
-        nums=ans;
+        nums=temp;
     }
 };
