@@ -1,18 +1,20 @@
 class Solution {
 public:
     int maxDepth(string s) {
-        int depth = 0;
-        int ans = 0;
-
-        for(char c:s){
-            if(c=='('){
-                depth++;
-                ans=max(ans,depth);
+        stack<int> st;
+        int ans=0;
+        int count=0;
+        for(char ch:s){
+            if(ch=='('){
+                st.push(ch);
+                count++;
             }
-            else if(c==')'){
-                depth--;
+            else if(ch==')') {
+                st.pop();
+                ans=max(ans,count);
+                count--;
             }
-        }
-        return ans;
+        }       
+        return ans; 
     }
 };
